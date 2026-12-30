@@ -1,4 +1,4 @@
-# MIPS Lab | 32 位单周期处理器
+# MIPS Lab | BUAA_DigitalCircuit for 2
 
 用 Verilog 从程序计数器、指令存储器和 ALU 开始，逐步搭建一颗 32 位单周期 MIPS 处理器。各阶段的设计和测试台保留在 `lab2/` 至 `lab8/`。
 
@@ -28,19 +28,7 @@ meta: 60/60 PASS, 3972 cycles
 
 [验证脚本](verification/run.py) 用 Python 参考模型计算预期执行轨迹，再与 [Verilog 测试台](verification/tb_source.v) 的仿真结果逐拍比较。除了 PC、指令、分支、跳转和寄存器写回，还会核对最终的 32 个寄存器和数据存储器。
 
-这 60 份输入覆盖 12 条指令：`addi`、`add`、`and`、`or`、`xor`、`nor`、`slt`、`sll`、`srl`、`beq`、`bne`、`j`。访存、函数调用等指令不在这批测试的覆盖范围内。
-
-## 跟踪一次循环
-
-[101 号程序](test_source/101/IMM_mips_101.txt) 只有 6 条指令，却执行了 14 个周期。它让 `$s2` 从 0 递增到 5，再把结果写入 `$s7`。运行单例后，可以对照 `meta_results/101/trace.csv` 查看最后三拍：
-
-| 周期 | PC | 指令 | 上升沿后的变化 |
-| ---: | --- | --- | --- |
-| 12 | `0x0c` | `addi $s2,$s2,1` | `$s2` 从 4 变为 5 |
-| 13 | `0x10` | `bne $s1,$s2,0x0c` | 两个寄存器相等，PC 不再回跳，进入 `0x14` |
-| 14 | `0x14` | `add $s7,$s2,$zero` | `$s7` 写入 5，PC 到达 `0x18` |
-
-安装 GTKWave 后，运行 `gtkwave meta_results/101/wave.vcd`。对照 `PC`、`Branch` 和 `PCNext`，可以看到同一条 `bne` 前四次跳转、第五次顺序执行。若测试失败，先找 `trace.csv` 中 `errors` 列第一次非空的周期，再对照波形排查。全部用例的结果汇总在 `meta_results/summary.csv`。
+这 60 份输入覆盖 12 条指令：`addi`、`add`、`and`、`or`、`xor`、`nor`、`slt`、`sll`、`srl`、`beq`、`bne`、`j`。
 
 ## 实验路线
 
@@ -69,6 +57,5 @@ meta: 60/60 PASS, 3972 cycles
 | 条件分支 | `beq bne blez bgtz` |
 | 跳转与链接 | `j jal jr jalr` |
 
-`mips_meta` 默认从地址 `0x00000000` 取指，指令 ROM 为 64 个字，数据 RAM 为 256 个字。地址以字节计，`lw` 和 `sw` 要求字对齐。跳转没有延迟槽，`jal` 和 `jalr` 写回 `PC + 4`。加减运算保留低 32 位，不触发溢出异常。
+subi在lab中已有实现，但是实际mars仿真中用标准mips库拆成两条实现了。
 
-`meta/test_meta.bat` 是供 `$readmemh` 读取的十六进制机器码文件，不是批处理脚本。自动验证在临时目录中装载每个用例，不会改写这份文件。
