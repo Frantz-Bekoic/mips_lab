@@ -1,0 +1,9 @@
+addi $s1,$0,4
+add $s2,$s1,$s1
+sub $s3,$s2,$s1
+and $s3,$s2,$s1
+or $s4,$s2,$s1
+xor $s5,$s4,$s3
+sub $s5,$s3,$s5
+slt $s6,$s5,$s1
+sltu $s7,$s5,$s1
