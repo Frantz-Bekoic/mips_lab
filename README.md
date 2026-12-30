@@ -1,6 +1,13 @@
 # MIPS Lab | 32 位单周期处理器
 
-用 Verilog 从程序计数器、指令存储器和 ALU 开始，逐步搭建一颗支持 34 条 MIPS 指令的单周期处理器。最终实现见 [meta/mips_meta.v](meta/mips_meta.v)，各阶段的设计和测试台保留在 `lab2/` 至 `lab8/`。
+用 Verilog 从程序计数器、指令存储器和 ALU 开始，逐步搭建一颗 32 位单周期 MIPS 处理器。各阶段的设计和测试台保留在 `lab2/` 至 `lab8/`。
+
+## 版本说明
+
+- **自做版：[lab8/mips.v](lab8/mips.v)**。处理器结构由我自行设计，与实验指导书中的结构有所不同。
+- **实验指导书版：[meta/mips_meta.v](meta/mips_meta.v)**。这个版本的处理器结构与实验指导书完全一致。对照指导书学习数据通路时，请以此版本为准。
+
+下文的自动验证和 34 条指令集说明均针对 `meta` 版。
 
 ## 快速验证
 
@@ -42,14 +49,16 @@ meta: 60/60 PASS, 3972 cycles
 | [lab2](lab2/) | 程序计数器、指令存储器和 ALU |
 | [lab3](lab3/) · [lab4](lab4/) · [lab5](lab5/) | 依次引入 I 型、R 型和 J 型指令 |
 | [lab6](lab6/) · [lab7](lab7/) | 扩展寄存器运算和立即数运算 |
-| [lab8](lab8/) | 单周期处理器集成、汇编示例和波形判读 |
-| [meta](meta/) | 最终处理器、指令编码和独立仿真测试台 |
+| [lab8](lab8/) | 自做版单周期处理器、汇编示例和波形判读 |
+| [meta](meta/) | 实验指导书版单周期处理器、指令编码和独立仿真测试台 |
 | [test_source](test_source/) · [verification](verification/) | 十六进制机器码、参考模型和自动验证测试台 |
 | [assets](assets/) | 数据通路图和各阶段指令示意图 |
 
+**自做版（`lab8`）数据通路图**
+
 ![Lab 8 单周期 MIPS 数据通路](assets/lab8_mips_datapath.svg)
 
-## 最终版指令集
+## 实验指导书版（`meta`）指令集
 
 | 类别 | 指令 |
 | --- | --- |
